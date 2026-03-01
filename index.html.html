@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Jash - Premium Golden</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Georgia, serif;
+}
+
+body{
+background:linear-gradient(135deg,#3b1d0f,#5a2e16,#3b1d0f);
+color:gold;
+min-height:100vh;
+overflow-x:hidden; /* allow vertical scroll */
+}
+
+/* Floating chocolate */
+.chocolate{
+position:fixed;
+font-size:24px;
+animation:float 8s linear infinite;
+z-index:0;
+}
+
+@keyframes float{
+from{transform:translateY(100vh) rotate(0deg);}
+to{transform:translateY(-10vh) rotate(360deg);}
+}
+
+/* Sparkle */
+.sparkle{
+position:fixed;
+width:4px;
+height:4px;
+background:gold;
+border-radius:50%;
+animation:sparkle 2s infinite;
+z-index:0;
+}
+
+@keyframes sparkle{
+0%,100%{opacity:0;}
+50%{opacity:1;box-shadow:0 0 10px gold;}
+}
+
+.container{
+position:relative;
+z-index:10;
+padding:40px 20px;
+text-align:center;
+}
+
+h1{
+font-size:45px;
+text-shadow:0 0 20px gold;
+margin-bottom:20px;
+}
+
+input{
+width:90%;
+max-width:350px;
+padding:12px;
+margin:10px;
+border-radius:30px;
+border:none;
+text-align:center;
+font-size:16px;
+}
+
+button{
+padding:12px 35px;
+border-radius:30px;
+border:none;
+background:gold;
+color:#3b1d0f;
+font-weight:bold;
+cursor:pointer;
+margin-top:15px;
+}
+
+button:hover{
+background:#ffd700;
+}
+
+.page{display:none;}
+.show{display:block;}
+
+@media(max-width:600px){
+h1{font-size:32px;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div id="page1" class="container show">
+<h1>🍫 The Jash 🍫</h1>
+<input type="text" id="username" placeholder="Username"><br>
+<input type="password" id="password" placeholder="Password"><br>
+<button onclick="login()">Login</button>
+<p id="error" style="color:red;margin-top:10px;"></p>
+</div>
+
+<!-- PAGE 2 -->
+<div id="page2" class="container page">
+<h1>✨ Golden Bio Details ✨</h1>
+<input type="text" placeholder="Your Name"><br>
+<input type="text" placeholder="Best Friend Name"><br>
+<input type="text" placeholder="Father Name"><br>
+<input type="text" placeholder="Mother Name"><br>
+<input type="tel" placeholder="Phone Number"><br>
+<input type="text" placeholder="First School Name"><br>
+<button onclick="nextPage()">Submit</button>
+</div>
+
+<!-- PAGE 3 -->
+<div id="page3" class="container page">
+<h1>💖 Special Message 💖</h1>
+<h2>Shealin will give chocolate soon 🍫💕</h2>
+</div>
+
+<script>
+let attempts=3;
+
+function login(){
+let user=document.getElementById("username").value.trim();
+let pass=document.getElementById("password").value.trim();
+let error=document.getElementById("error");
+
+if(user==="jashfina" && pass==="shealin"){
+document.getElementById("page1").classList.remove("show");
+document.getElementById("page2").classList.add("show");
+window.scrollTo(0,0); // scroll top
+}else{
+attempts--;
+error.innerText="Wrong credentials! Attempts left: "+attempts;
+}
+}
+
+function nextPage(){
+document.getElementById("page2").classList.remove("show");
+document.getElementById("page3").classList.add("show");
+window.scrollTo(0,0);
+}
+
+/* Floating Effects */
+window.onload=function(){
+for(let i=0;i<15;i++){
+let choc=document.createElement("div");
+choc.className="chocolate";
+choc.innerHTML="🍫";
+choc.style.left=Math.random()*100+"vw";
+choc.style.animationDuration=(5+Math.random()*5)+"s";
+document.body.appendChild(choc);
+}
+for(let i=0;i<30;i++){
+let spark=document.createElement("div");
+spark.className="sparkle";
+spark.style.top=Math.random()*100+"vh";
+spark.style.left=Math.random()*100+"vw";
+document.body.appendChild(spark);
+}
+}
+</script>
+
+</body>
+</html>
